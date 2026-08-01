@@ -204,7 +204,11 @@ h2.title{font-size:clamp(32px,4.6vw,54px);margin:16px 0 0;max-width:18ch}
 .gal-item:hover .tag{opacity:1}
 .gal-item.hidden{display:none}
 @media(max-width:900px){.gal-grid{columns:2}}
-@media(max-width:560px){.gal-grid{columns:1}}
+@media(max-width:560px){.gal-grid{columns:2;column-gap:10px}.gal-item{margin-bottom:10px;border-radius:10px}}
+.gal-more{display:flex;justify-content:center;margin-top:10px}
+.gal-more button{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--body);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding:14px 30px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);transition:background .25s,color .25s}
+.gal-more button:hover{background:var(--ink);color:#fff}
+.gal-more button:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
 /* lightbox */
 .lightbox{position:fixed;inset:0;z-index:200;background:rgba(7,30,38,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:4vh 4vw}
 .lightbox.open{display:flex}
@@ -540,6 +544,7 @@ footer .fm{font-family:var(--disp);color:#cfe3e8;font-size:17px;letter-spacing:.
       <button data-f="area"><span class="sv">Området</span><span class="en">The area</span></button>
     </div>
     <div class="gal-grid" id="galGrid"></div>
+    <div class="gal-more" id="galMore"></div>
   </div>
 </section>
 
@@ -768,6 +773,7 @@ var I18N = {
     hintShort:'Vistelsen behöver vara minst 7 nätter. Välj en senare avresedag.',
     hintSnapped:function(d){return 'Minsta vistelse är 7 nätter — avresan sattes till '+d+'. Välj en senare dag om ni vill stanna längre.'},
     dpArrival:'Välj ankomstdag', dpDeparture:'Välj avresedag',
+    galMore:function(n){return 'Visa alla '+n+' foton'}, galLess:'Visa färre',
     week:'Vecka', weekOne:'vecka', weeks:'veckor', nights:'nätter',
     seasons:{low:'lågsäsong', mid:'mellansäsong', high:'högsäsong'},
     formMsg:function(ci,co,n){return 'Hej! Vi är intresserade av att hyra Villa Mil Palmeras '+ci+' till '+co+' ('+n+' nätter). Är perioden ledig?'},
@@ -783,6 +789,7 @@ var I18N = {
     hintShort:'Stays are a minimum of 7 nights. Choose a later departure day.',
     hintSnapped:function(d){return 'Minimum stay is 7 nights — departure set to '+d+'. Pick a later day to stay longer.'},
     dpArrival:'Choose your arrival day', dpDeparture:'Choose your departure day',
+    galMore:function(n){return 'Show all '+n+' photos'}, galLess:'Show fewer',
     week:'Week', weekOne:'week', weeks:'weeks', nights:'nights',
     seasons:{low:'low season', mid:'mid season', high:'high season'},
     formMsg:function(ci,co,n){return 'Hello! We are interested in renting Villa Mil Palmeras from '+ci+' to '+co+' ('+n+' nights). Is this period available?'},
@@ -837,22 +844,37 @@ var GALLERY=[
   {src:'%%IMG:padel%%', cat:'area', sv:'Scirocco Padel', en:'Scirocco Padel'},
   {src:'%%IMG:boule%%', cat:'area', sv:'Bouleanläggningen', en:'The boules facility'}
 ];
-var currentFilter='all', lbIndex=0, visibleItems=[];
+var currentFilter='all', lbIndex=0, visibleItems=[], galExpanded=false;
+var GAL_LIMIT=8;
 function renderGallery(f){
+  if(f!==currentFilter)galExpanded=false;
   currentFilter=f;
   var grid=document.getElementById('galGrid');
-  grid.innerHTML='';
+  var moreHost=document.getElementById('galMore');
+  grid.innerHTML=''; moreHost.innerHTML='';
+  /* the lightbox always navigates the FULL filtered set, even when collapsed */
   visibleItems=[];
-  GALLERY.forEach(function(g,i){
-    if(f!=='all'&&g.cat!==f)return;
-    visibleItems.push(i);
+  GALLERY.forEach(function(g,i){ if(f==='all'||g.cat===f)visibleItems.push(i) });
+  var shown = galExpanded ? visibleItems : visibleItems.slice(0,GAL_LIMIT);
+  shown.forEach(function(gi,pos){
+    var g=GALLERY[gi];
     var b=document.createElement('button');
     b.className='gal-item';
     b.setAttribute('aria-label', g[LANG]);
     b.innerHTML='<img src="'+g.src+'" alt="'+g[LANG]+'" loading="lazy"><span class="tag">'+I18N[LANG].galTags[g.cat]+'</span>';
-    b.addEventListener('click',function(){openLb(visibleItems.indexOf(i))});
+    b.addEventListener('click',function(){openLb(pos)});
     grid.appendChild(b);
   });
+  if(visibleItems.length>GAL_LIMIT){
+    var btn=document.createElement('button');
+    btn.textContent = galExpanded ? I18N[LANG].galLess : I18N[LANG].galMore(visibleItems.length);
+    btn.addEventListener('click',function(){
+      galExpanded=!galExpanded;
+      renderGallery(currentFilter);
+      if(!galExpanded)document.getElementById('galleri').scrollIntoView({behavior:'smooth'});
+    });
+    moreHost.appendChild(btn);
+  }
 }
 document.getElementById('galFilters').addEventListener('click',function(e){
   var btn=e.target.closest('button'); if(!btn)return;
