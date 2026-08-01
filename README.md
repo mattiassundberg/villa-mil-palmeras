@@ -4,6 +4,13 @@ Redesigned rental webpage for [villamilpalmeras.com](https://www.villamilpalmera
 a single self-contained HTML page (Swedish/English) with photo gallery, area guide,
 2026 price list, and an interactive availability calendar with a weekly price estimator.
 
+**Live site:** https://villa-mil-palmeras.vercel.app
+(Vercel project `villa-mil-palmeras` on the mattiassundberg-7338 account; deployed by
+uploading `site/index.html` via the Vercel REST API — re-deploy the same way after
+`python3 build.py`, or connect this GitHub repo in the Vercel dashboard with output
+directory `site` for automatic deploys.)
+
+Repo: https://github.com/mattiassundberg/villa-mil-palmeras
 Published artifact (private share link): https://claude.ai/code/artifact/088a55de-fa09-4ae2-bb2b-09f475fcc2a4
 
 ## Layout
