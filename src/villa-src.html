@@ -1,0 +1,1034 @@
+<meta charset="utf-8">
+<title>Villa Mil Palmeras — Costa Blanca</title>
+<link rel="icon" type="image/png" href="%%LOGO:logo-emblem-192%%">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+%%FONTSCSS%%
+
+:root{
+  --ink:#0f3540;
+  --ink-soft:#3d5d66;
+  --sea:#177e96;
+  --sea-deep:#0c5063;
+  --sea-mist:#e3edee;
+  --bone:#f7f8f5;
+  --white:#ffffff;
+  --sun:#c79a3b;
+  --line:rgba(15,53,64,.14);
+  --line-soft:rgba(15,53,64,.08);
+  --shadow:0 24px 60px -24px rgba(12,80,99,.28);
+  --disp:'Marcellus', 'Times New Roman', serif;
+  --body:'Jost', 'Avenir Next', 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+body{
+  font-family:var(--body);
+  font-weight:300;
+  color:var(--ink);
+  background:var(--bone);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  font-size:17px;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.12;text-wrap:balance}
+strong{font-weight:500}
+
+/* ---------- language toggle ---------- */
+body.lang-sv .en{display:none!important}
+body.lang-en .sv{display:none!important}
+
+/* ---------- topbar ---------- */
+.topbar{
+  position:fixed;inset:0 0 auto 0;z-index:80;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px clamp(20px,4vw,48px);
+  transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
+  color:#fff;
+}
+.topbar.solid{background:rgba(247,248,245,.92);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line-soft);padding-top:10px;padding-bottom:10px}
+.wordmark{font-family:var(--disp);font-size:20px;letter-spacing:.08em;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:13px}
+.wordmark small{display:block;font-family:var(--body);font-weight:400;font-size:10px;letter-spacing:.34em;text-transform:uppercase;opacity:.75}
+.brand-emblem{height:46px;width:auto;filter:brightness(0) invert(1);transition:filter .35s ease}
+.topbar.solid .brand-emblem{filter:none}
+.hero-emblem{height:80px;width:auto;filter:brightness(0) invert(1);opacity:0;animation:rise 1s .05s ease forwards;margin-bottom:20px}
+.femblem{height:46px;width:auto;filter:brightness(0) invert(1);opacity:.85}
+.nav{display:flex;gap:clamp(12px,2.2vw,30px);align-items:center}
+.nav a{font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;font-weight:400;opacity:.9;padding:6px 2px;border-bottom:1px solid transparent;transition:opacity .2s,border-color .2s}
+.nav a:hover{opacity:1;border-color:currentColor}
+.nav .book-link{border:1px solid currentColor;border-radius:999px;padding:8px 18px}
+.lang-toggle{display:flex;border:1px solid currentColor;border-radius:999px;overflow:hidden;font-size:12px;letter-spacing:.1em;margin-left:8px}
+.lang-toggle button{all:unset;cursor:pointer;padding:6px 12px;color:inherit;opacity:.65}
+.lang-toggle button.active{opacity:1;background:currentColor}
+.lang-toggle button.active span{color:var(--bone);mix-blend-mode:normal}
+.topbar:not(.solid) .lang-toggle button.active span{color:var(--ink)}
+.topbar.solid .lang-toggle button.active span{color:#fff}
+
+/* mobile menu */
+.menu-btn{all:unset;box-sizing:border-box;display:none;width:44px;height:44px;border:1px solid currentColor;border-radius:50%;cursor:pointer;color:inherit;position:relative;flex-shrink:0}
+.menu-btn span{position:absolute;left:13px;right:13px;height:1.6px;background:currentColor;transition:transform .3s ease,opacity .3s ease,top .3s ease}
+.menu-btn span:nth-child(1){top:16px}
+.menu-btn span:nth-child(2){top:21px}
+.menu-btn span:nth-child(3){top:26px}
+body.menu-open .menu-btn span:nth-child(1){top:21px;transform:rotate(45deg)}
+body.menu-open .menu-btn span:nth-child(2){opacity:0}
+body.menu-open .menu-btn span:nth-child(3){top:21px;transform:rotate(-45deg)}
+.mobile-menu{position:fixed;inset:0;z-index:70;background:var(--ink);color:#e8f1f2;display:flex;flex-direction:column;justify-content:center;padding:96px clamp(28px,8vw,48px) 40px;opacity:0;pointer-events:none;transition:opacity .35s ease}
+body.menu-open .mobile-menu{opacity:1;pointer-events:auto}
+body.menu-open{overflow:hidden}
+.mobile-menu>a{font-family:var(--disp);font-size:clamp(26px,7vw,34px);color:#fff;text-decoration:none;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.09);opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+body.menu-open .mobile-menu>a{opacity:1;transform:none}
+.mobile-menu>a:nth-child(2){transition-delay:.05s}.mobile-menu>a:nth-child(3){transition-delay:.1s}.mobile-menu>a:nth-child(4){transition-delay:.15s}.mobile-menu>a:nth-child(5){transition-delay:.2s}.mobile-menu>a:nth-child(6){transition-delay:.25s}.mobile-menu>a:nth-child(7){transition-delay:.3s}
+.mobile-menu .mm-foot{margin-top:32px;display:flex;align-items:center;justify-content:space-between;gap:16px;opacity:0;transition:opacity .5s ease .3s}
+body.menu-open .mobile-menu .mm-foot{opacity:1}
+.mm-lang{display:flex;border:1px solid rgba(255,255,255,.5);border-radius:999px;overflow:hidden;font-size:13px;letter-spacing:.1em}
+.mm-lang button{all:unset;cursor:pointer;padding:9px 16px;color:#fff;opacity:.6}
+.mm-lang button.active{opacity:1;background:#fff;color:var(--ink)}
+.mm-phone{color:#9fd8e4;text-decoration:none;font-size:16px;letter-spacing:.04em}
+/* when menu is open the topbar sits on the dark panel */
+body.menu-open .topbar{background:transparent;box-shadow:none;color:#fff}
+body.menu-open .topbar .brand-emblem{filter:brightness(0) invert(1)}
+
+@media(max-width:860px){
+  .nav a:not(.book-link){display:none}
+  .nav .lang-toggle{display:none}
+  .menu-btn{display:block}
+}
+@media(max-width:600px){
+  .topbar{padding:12px 16px;gap:10px}
+  .topbar.solid{padding-top:9px;padding-bottom:9px}
+  .brand-emblem{height:34px}
+  .wordmark{font-size:15.5px;gap:9px;min-width:0;flex:1}
+  .wordmark>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .wordmark small{font-size:8px;letter-spacing:.24em}
+  .nav{gap:9px;flex-shrink:0}
+  .nav .book-link{padding:8px 14px;font-size:11px;letter-spacing:.12em}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;isolation:isolate;overflow:hidden}
+.hero-img{position:absolute;inset:0;z-index:-2}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 62%;animation:heroDrift 18s ease-out forwards}
+@keyframes heroDrift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(12,53,64,.42) 0%,rgba(12,53,64,0) 34%,rgba(9,42,52,.06) 55%,rgba(7,36,45,.72) 100%)}
+.hero-inner{width:100%;max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px) clamp(96px,14vh,150px)}
+.hero .eyebrow{font-size:13px;letter-spacing:.42em;text-transform:uppercase;font-weight:400;opacity:0;animation:rise 1s .2s ease forwards}
+.hero h1{font-size:clamp(46px,8.4vw,104px);margin:14px 0 10px;letter-spacing:.015em;opacity:0;animation:rise 1s .4s ease forwards}
+.hero p.lead{font-size:clamp(18px,2.2vw,24px);font-weight:300;max-width:34ch;opacity:0;animation:rise 1s .6s ease forwards}
+.hero-ctas{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;opacity:0;animation:rise 1s .8s ease forwards}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@media(max-width:560px){
+  .hero h1{font-size:clamp(38px,11.5vw,58px)}
+  .hero p.lead{font-size:17px}
+  .hero-emblem{height:58px;margin-bottom:16px}
+  .hero-inner{padding-bottom:clamp(84px,12vh,120px)}
+  .hero-ctas .btn{padding:14px 24px;font-size:12px}
+}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;border-radius:999px;padding:15px 30px;transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s}
+.btn:active{transform:scale(.97)}
+.btn-solid{background:#fff;color:var(--ink)}
+.btn-solid:hover{background:var(--sea-mist)}
+.btn-ghost{border:1px solid rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+.btn-sea{background:var(--sea-deep);color:#fff;border:none;cursor:pointer}
+.btn-sea:hover{background:var(--sea)}
+.btn-sea[disabled]{opacity:.4;cursor:not-allowed}
+
+/* stats band overlapping hero */
+.stats-band{position:relative;z-index:5;max-width:1100px;margin:-64px auto 0;padding:0 clamp(16px,3vw,40px)}
+.stats-band .inner{background:var(--white);border-radius:20px;box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(6,1fr);overflow:hidden}
+.stat{padding:22px 10px;text-align:center;border-left:1px solid var(--line-soft)}
+.stat:first-child{border-left:none}
+.stat b{display:block;font-family:var(--disp);font-weight:400;font-size:clamp(20px,2.4vw,30px);color:var(--sea-deep)}
+.stat span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+@media(max-width:760px){.stats-band .inner{grid-template-columns:repeat(3,1fr)}.stat:nth-child(4){border-left:none}.stat{border-top:1px solid var(--line-soft)}.stat:nth-child(-n+3){border-top:none}}
+
+/* ---------- sections ---------- */
+section{scroll-margin-top:70px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.section-pad{padding:clamp(72px,10vw,130px) 0}
+.eyebrow2{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:var(--sea);font-weight:500;display:flex;align-items:center;gap:14px}
+.eyebrow2::before{content:"";width:38px;height:1px;background:var(--sea)}
+h2.title{font-size:clamp(32px,4.6vw,54px);margin:16px 0 0;max-width:18ch}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* intro editorial */
+.intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,90px);align-items:center}
+.intro-copy p{margin-top:22px;max-width:56ch;color:var(--ink-soft);font-size:18px}
+.intro-copy .statement{font-family:var(--disp);font-size:clamp(24px,2.8vw,33px);line-height:1.35;color:var(--ink);margin-top:26px;max-width:24ch}
+.arch-duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px);align-items:end}
+.arch{border-radius:200px 200px 18px 18px;overflow:hidden;box-shadow:var(--shadow)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.arch-tall{aspect-ratio:3/4.6}
+.arch-short{aspect-ratio:3/3.6;transform:translateY(clamp(18px,3vw,44px))}
+.figcap{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-top:12px;text-align:center}
+@media(max-width:860px){.intro-grid{grid-template-columns:1fr}}
+
+/* villa floors */
+.villa-section{background:var(--white)}
+.floors{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.4vw,28px);margin-top:clamp(36px,5vw,60px)}
+.floor{background:var(--bone);border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.floor .ph{aspect-ratio:4/2.9;overflow:hidden}
+.floor .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.floor:hover .ph img{transform:scale(1.05)}
+.floor .fx{padding:24px 24px 28px;flex:1;display:flex;flex-direction:column}
+.floor h3{font-size:23px}
+.floor .flabel{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--sea);font-weight:500;margin-bottom:8px}
+.floor ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+.floor li{padding-left:20px;position:relative;color:var(--ink-soft);font-size:15.5px}
+.floor li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:1.5px;background:var(--sea)}
+@media(max-width:860px){.floors{grid-template-columns:1fr}}
+.villa-notes{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-size:13.5px;letter-spacing:.04em;color:var(--ink-soft);background:var(--white)}
+.chip b{color:var(--sea-deep);font-weight:500}
+
+/* ---------- gallery ---------- */
+.gallery-section{background:linear-gradient(180deg,var(--white) 0%,var(--bone) 22%)}
+.gal-filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
+.gal-filters button{all:unset;cursor:pointer;font-family:var(--body);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;padding:10px 20px;border-radius:999px;border:1px solid var(--line);color:var(--ink-soft);transition:.25s}
+.gal-filters button:hover{border-color:var(--sea)}
+.gal-filters button.active{background:var(--sea-deep);border-color:var(--sea-deep);color:#fff}
+.gal-grid{margin-top:28px;columns:3;column-gap:16px}
+.gal-item{break-inside:avoid;margin-bottom:16px;border-radius:14px;overflow:hidden;cursor:zoom-in;position:relative;display:block;width:100%;border:none;padding:0;background:none}
+.gal-item img{transition:transform .7s ease;width:100%}
+.gal-item:hover img{transform:scale(1.04)}
+.gal-item .tag{position:absolute;left:12px;bottom:12px;background:rgba(10,40,50,.55);backdrop-filter:blur(6px);color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .3s}
+.gal-item:hover .tag{opacity:1}
+.gal-item.hidden{display:none}
+@media(max-width:900px){.gal-grid{columns:2}}
+@media(max-width:560px){.gal-grid{columns:1}}
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(7,30,38,.94);display:none;align-items:center;justify-content:center;flex-direction:column;padding:4vh 4vw}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1200px,92vw);max-height:78vh;object-fit:contain;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb-cap{color:#cfe3e8;font-size:14px;letter-spacing:.1em;margin-top:16px;text-transform:uppercase}
+.lb-btn{all:unset;cursor:pointer;position:fixed;top:50%;transform:translateY(-50%);color:#fff;font-size:34px;padding:20px;line-height:1;opacity:.75}
+.lb-btn:hover{opacity:1}
+.lb-prev{left:2vw}.lb-next{right:2vw}
+.lb-close{all:unset;cursor:pointer;position:fixed;top:20px;right:28px;color:#fff;font-size:28px;padding:10px;opacity:.8}
+.lb-btn:focus-visible,.lb-close:focus-visible,.gal-item:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+
+/* ---------- area ---------- */
+.area-hero{position:relative;min-height:72vh;display:flex;align-items:flex-end;color:#fff;isolation:isolate;background:var(--ink)}
+.area-hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.area-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(9,42,52,.18),rgba(7,36,45,.78))}
+.area-hero .wrap{padding-bottom:clamp(48px,7vw,90px);width:100%}
+.area-hero .eyebrow2{color:#9fd8e4}.area-hero .eyebrow2::before{background:#9fd8e4}
+.area-hero h2{font-size:clamp(34px,5vw,60px);margin-top:14px}
+.area-hero p{max-width:62ch;margin-top:16px;font-size:17.5px;color:rgba(255,255,255,.88)}
+.area-body{background:var(--ink);color:#e8f1f2;padding-bottom:clamp(72px,9vw,120px)}
+.area-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);padding-top:clamp(44px,6vw,70px)}
+.area-col h3{font-size:21px;color:#fff;display:flex;align-items:center;gap:10px}
+.area-col p{color:#b9cdd2;font-size:15.5px;margin-top:10px}
+@media(max-width:860px){.area-cols{grid-template-columns:1fr}}
+.dist-strip{margin-top:clamp(44px,6vw,64px);border-top:1px solid rgba(255,255,255,.14);border-bottom:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:repeat(4,1fr)}
+.dist{padding:24px 14px;text-align:center;border-left:1px solid rgba(255,255,255,.1)}
+.dist:first-child{border-left:none}
+.dist b{display:block;font-family:var(--disp);font-size:clamp(22px,2.6vw,32px);color:#9fd8e4;font-weight:400}
+.dist span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8fa9af}
+@media(max-width:760px){.dist-strip{grid-template-columns:repeat(2,1fr)}.dist:nth-child(3){border-left:none}.dist{border-top:1px solid rgba(255,255,255,.1)}.dist:nth-child(-n+2){border-top:none}}
+.activity-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:clamp(40px,5vw,56px)}
+.act{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px;transition:background .3s}
+.act:hover{background:rgba(255,255,255,.09)}
+.act h4{font-family:var(--disp);font-weight:400;font-size:19px;color:#fff}
+.act p{font-size:14px;color:#a7bfc5;margin-top:8px}
+.act .meta{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#9fd8e4;margin-top:12px;display:block}
+@media(max-width:860px){.activity-row{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.activity-row{grid-template-columns:1fr}}
+
+/* ---------- pricing ---------- */
+.price-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,70px);margin-top:clamp(36px,5vw,56px);align-items:start}
+@media(max-width:900px){.price-grid{grid-template-columns:1fr}}
+.price-table{background:var(--white);border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.price-table table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.price-table th{font-family:var(--body);font-weight:500;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;text-align:left;padding:16px 20px;background:var(--sea-deep);color:#fff}
+.price-table th:not(:first-child),.price-table td:not(:first-child){text-align:right}
+.price-table td{padding:15px 20px;border-top:1px solid var(--line-soft);font-size:16px}
+.price-table td .season-name{display:block;font-weight:500;color:var(--ink)}
+.price-table td .season-dates{display:block;font-size:13px;color:var(--ink-soft)}
+.price-table td.rate{font-family:var(--disp);font-size:19px;color:var(--sea-deep);white-space:nowrap}
+.price-table tr.hi td{background:#f2f8f9}
+.price-note{font-size:13.5px;color:var(--ink-soft);padding:14px 20px;border-top:1px solid var(--line-soft);background:var(--bone)}
+@media(max-width:520px){
+  .price-table{overflow-x:auto}
+  .price-table th{padding:12px 12px;font-size:10px;letter-spacing:.12em}
+  .price-table td{padding:12px;font-size:14px}
+  .price-table td.rate{font-size:15.5px}
+  .price-table td .season-dates{font-size:12px}
+}
+.included{background:var(--ink);color:#e8f1f2;border-radius:18px;padding:clamp(24px,3vw,36px)}
+.included h3{color:#fff;font-size:22px}
+.included ul{list-style:none;margin-top:18px;display:grid;gap:12px}
+.included li{display:flex;gap:12px;align-items:baseline;font-size:15.5px;color:#c3d6da}
+.included li::before{content:"✓";color:#9fd8e4;font-weight:600}
+.included .fine{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.15);font-size:13.5px;color:#93acb2;display:grid;gap:7px}
+
+/* ---------- booking ---------- */
+.booking-section{background:var(--white)}
+.booking-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(28px,4vw,56px);margin-top:clamp(36px,5vw,56px);align-items:start}
+@media(max-width:960px){.booking-grid{grid-template-columns:1fr}}
+.cal-shell{border:1px solid var(--line-soft);border-radius:18px;background:var(--bone);padding:clamp(16px,2.4vw,28px)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.cal-head .mnav{all:unset;cursor:pointer;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;color:var(--ink);transition:.25s;background:var(--white)}
+.cal-head .mnav:hover{background:var(--sea-deep);color:#fff;border-color:var(--sea-deep)}
+.cal-head .mnav[disabled]{opacity:.3;cursor:default;background:var(--white);color:var(--ink)}
+.cal-months{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,30px)}
+@media(max-width:680px){.cal-months{grid-template-columns:1fr}.cal-m:last-child{display:none}}
+.cal-m h3{font-size:20px;text-align:center;margin-bottom:12px;text-transform:capitalize}
+.cal-dow,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-dow span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);text-align:center;padding-bottom:8px}
+.day{all:unset;box-sizing:border-box;aspect-ratio:1;display:grid;place-items:center;font-size:14.5px;border-radius:10px;cursor:pointer;position:relative;font-variant-numeric:tabular-nums;transition:background .18s,color .18s}
+.day:hover:not(.off):not(.booked):not(.past):not(.too-short){background:var(--sea-mist)}
+.day.off{visibility:hidden}
+.day.past{color:#b6c3c6;cursor:default}
+.day.too-short{color:#b6c3c6;cursor:not-allowed}
+.day.booked{color:#b6c3c6;cursor:not-allowed;background:repeating-linear-gradient(-45deg,transparent 0 4px,rgba(15,53,64,.07) 4px 6px)}
+.day.booked::after{content:"";position:absolute;left:22%;right:22%;top:50%;height:1.5px;background:#b0bec2}
+.day.in-range{background:var(--sea-mist);border-radius:0}
+.day.sel{background:var(--sea-deep);color:#fff;border-radius:10px}
+.day.range-start{border-radius:10px 0 0 10px}
+.day.range-end{border-radius:0 10px 10px 0}
+.day.range-start.range-end{border-radius:10px}
+.cal-legend{display:flex;gap:22px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-soft);letter-spacing:.05em}
+@media(max-width:680px){
+  .cal-head{flex-wrap:wrap}
+  .cal-legend{order:3;width:100%;justify-content:center;margin-top:12px;gap:16px}
+}
+.cal-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:7px}
+.cal-legend .l-free i{background:var(--white);border:1px solid var(--line)}
+.cal-legend .l-booked i{background:repeating-linear-gradient(-45deg,#fff 0 4px,rgba(15,53,64,.12) 4px 6px);border:1px solid var(--line-soft)}
+.cal-legend .l-sel i{background:var(--sea-deep)}
+/* summary card */
+.summary{position:sticky;top:86px;background:var(--white);border:1px solid var(--line-soft);border-radius:18px;box-shadow:var(--shadow);padding:clamp(22px,2.6vw,30px)}
+@media(max-width:960px){.summary{position:static}}
+.summary h3{font-size:22px}
+.sum-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.sum-date{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.sum-date label{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+.sum-date b{font-weight:500;font-size:15.5px;color:var(--ink)}
+.sum-hint{font-size:13.5px;color:var(--ink-soft);margin-top:14px;line-height:1.5}
+.sum-lines{margin-top:16px;border-top:1px solid var(--line-soft);display:none}
+.sum-lines.show{display:block}
+.sum-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;font-size:14.5px;color:var(--ink-soft);border-bottom:1px dashed var(--line-soft);font-variant-numeric:tabular-nums}
+.sum-total{display:flex;justify-content:space-between;padding:16px 0 4px;font-size:17px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.sum-total b{font-family:var(--disp);font-size:26px;font-weight:400;color:var(--sea-deep)}
+.sum-cta{width:100%;justify-content:center;margin-top:18px}
+.sum-fine{font-size:12.5px;color:var(--ink-soft);margin-top:14px;line-height:1.55}
+.sum-clear{all:unset;cursor:pointer;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sea);margin-top:12px;display:none}
+.sum-clear.show{display:inline-block}
+.sum-clear:hover{text-decoration:underline}
+
+/* ---------- story / about ---------- */
+.story-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,80px);align-items:center;margin-top:clamp(36px,5vw,56px)}
+@media(max-width:860px){.story-grid{grid-template-columns:1fr}}
+.story-copy p{color:var(--ink-soft);margin-top:16px;max-width:58ch}
+.beforeafter{position:relative}
+.beforeafter .after{border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.beforeafter .before{position:absolute;width:42%;bottom:-30px;left:-14px;border:6px solid var(--white);border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -12px rgba(12,80,99,.4);transform:rotate(-3deg)}
+.beforeafter .before figcaption{background:var(--white);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:8px 4px 4px;color:var(--ink-soft)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(48px,7vw,72px)}
+.tl{border-top:2px solid var(--sea);padding-top:14px}
+.tl b{font-family:var(--disp);font-weight:400;font-size:26px;color:var(--sea-deep);display:block}
+.tl span{font-size:14px;color:var(--ink-soft)}
+@media(max-width:760px){.timeline{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- contact ---------- */
+.contact-section{background:var(--ink);color:#e8f1f2}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);margin-top:clamp(32px,4vw,48px)}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr}}
+.contact-section .eyebrow2{color:#9fd8e4}.contact-section .eyebrow2::before{background:#9fd8e4}
+.contact-section h2.title{color:#fff}
+.contact-info p{color:#b9cdd2;margin-top:14px;max-width:50ch}
+.phone-big{font-family:var(--disp);font-size:clamp(26px,3.4vw,38px);color:#fff;text-decoration:none;display:inline-block;margin-top:22px;border-bottom:1px solid rgba(159,216,228,.5);padding-bottom:4px}
+.phone-big:hover{border-color:#9fd8e4}
+.contact-meta{margin-top:28px;display:grid;gap:8px;font-size:14px;color:#93acb2}
+.cform{display:grid;gap:14px}
+.cform .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.cform .row{grid-template-columns:1fr}}
+.cform input,.cform textarea{all:unset;box-sizing:border-box;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;font-family:var(--body);font-size:15.5px;color:#fff;width:100%;transition:border-color .25s}
+.cform input::placeholder,.cform textarea::placeholder{color:#7d99a0}
+.cform input:focus,.cform textarea:focus{border-color:#9fd8e4}
+.cform textarea{min-height:120px;resize:vertical}
+.form-note{font-size:12.5px;color:#7d99a0}
+.form-ok{display:none;background:rgba(159,216,228,.12);border:1px solid rgba(159,216,228,.4);color:#cfe9ef;border-radius:12px;padding:14px 16px;font-size:14.5px}
+.form-ok.show{display:block}
+
+/* footer */
+footer{background:#092630;color:#7d99a0;padding:34px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;font-size:13px;letter-spacing:.06em}
+footer .fm{font-family:var(--disp);color:#cfe3e8;font-size:17px;letter-spacing:.08em}
+</style>
+
+<body class="lang-sv">
+
+<header class="topbar" id="topbar">
+  <a class="wordmark" href="#top"><img class="brand-emblem" src="%%LOGO:logo-emblem-192%%" alt="" aria-hidden="true"><span>Villa Mil Palmeras<small class="sv">Costa Blanca · Spanien</small><small class="en">Costa Blanca · Spain</small></span></a>
+  <nav class="nav">
+    <a href="#villan"><span class="sv">Villan</span><span class="en">The villa</span></a>
+    <a href="#galleri"><span class="sv">Galleri</span><span class="en">Gallery</span></a>
+    <a href="#omradet"><span class="sv">Området</span><span class="en">The area</span></a>
+    <a href="#priser"><span class="sv">Priser</span><span class="en">Prices</span></a>
+    <a href="#omoss"><span class="sv">Om oss</span><span class="en">About us</span></a>
+    <a class="book-link" href="#boka"><span class="sv">Boka</span><span class="en">Book</span></a>
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button data-setlang="sv" class="active" onclick="setLang('sv')"><span>SV</span></button>
+      <button data-setlang="en" onclick="setLang('en')"><span>EN</span></button>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Meny" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobilmeny">
+  <a href="#villan"><span class="sv">Villan</span><span class="en">The villa</span></a>
+  <a href="#galleri"><span class="sv">Galleri</span><span class="en">Gallery</span></a>
+  <a href="#omradet"><span class="sv">Området</span><span class="en">The area</span></a>
+  <a href="#priser"><span class="sv">Priser</span><span class="en">Prices</span></a>
+  <a href="#boka"><span class="sv">Boka</span><span class="en">Book</span></a>
+  <a href="#omoss"><span class="sv">Om oss</span><span class="en">About us</span></a>
+  <a href="#kontakt"><span class="sv">Kontakt</span><span class="en">Contact</span></a>
+  <div class="mm-foot">
+    <div class="mm-lang" role="group" aria-label="Language">
+      <button data-setlang="sv" class="active" onclick="setLang('sv')">SV</button>
+      <button data-setlang="en" onclick="setLang('en')">EN</button>
+    </div>
+    <a class="mm-phone" href="tel:+46736006130">+46 73-600 61 30</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-img"><img src="%%IMG:hero%%" alt="Villa Mil Palmeras med egen pool"></div>
+  <div class="hero-inner">
+    <img class="hero-emblem" src="%%LOGO:logo-emblem-192%%" alt="Villa Mil Palmeras emblem">
+    <p class="eyebrow"><span class="sv">Strandnära villa · egen pool</span><span class="en">Beachside villa · private pool</span></p>
+    <h1>Villa Mil Palmeras</h1>
+    <p class="lead"><span class="sv">250 meter från Medelhavet, längst söderut på Costa Blanca — med 320 soldagar om året.</span><span class="en">250 metres from the Mediterranean, at the southern tip of Costa Blanca — with 320 days of sunshine a year.</span></p>
+    <div class="hero-ctas">
+      <a class="btn btn-solid" href="#boka"><span class="sv">Se tillgänglighet</span><span class="en">Check availability</span></a>
+      <a class="btn btn-ghost" href="#villan"><span class="sv">Utforska villan</span><span class="en">Explore the villa</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-band">
+  <div class="inner">
+    <div class="stat"><b>8</b><span class="sv">Gäster</span><span class="en">Guests</span></div>
+    <div class="stat"><b>4</b><span class="sv">Sovrum</span><span class="en">Bedrooms</span></div>
+    <div class="stat"><b>3</b><span class="sv">Badrum</span><span class="en">Bathrooms</span></div>
+    <div class="stat"><b>170 m²</b><span class="sv">Boyta</span><span class="en">House</span></div>
+    <div class="stat"><b>7×3,5 m</b><span class="sv">Pool</span><span class="en">Pool</span></div>
+    <div class="stat"><b>250 m</b><span class="sv">Till stranden</span><span class="en">To the beach</span></div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section class="section-pad">
+  <div class="wrap intro-grid">
+    <div class="intro-copy reveal">
+      <p class="eyebrow2"><span class="sv">Välkommen</span><span class="en">Welcome</span></p>
+      <h2 class="title"><span class="sv">Ert privata hem vid Medelhavet</span><span class="en">Your private home by the Mediterranean</span></h2>
+      <p class="statement"><span class="sv">Ett par minuters promenad till en fantastisk sandstrand — och Medelhavets salta vatten.</span><span class="en">A couple of minutes' walk to a fantastic sandy beach — and the salty waters of the Mediterranean.</span></p>
+      <p><span class="sv">I Mil Palmeras med 320 soldagar per år ligger vår villa. Den byggdes till och renoverades i sin helhet 2012. Här bor upp till 8 personer helt privat, på en tomt om 300 kvm med egen pool.</span><span class="en">Our villa sits in Mil Palmeras, blessed with 320 sunny days per year. It was extended and completely renovated in 2012. Up to 8 people stay here in complete privacy, on a 300 m² plot with a private pool.</span></p>
+      <p><span class="sv">Ett trettiotal restauranger finns inom gångavstånd, och en välsorterad livsmedelsaffär med bageri bara 50 meter bort.</span><span class="en">Some thirty restaurants are within walking distance, and a well-stocked grocery store with a bakery is just 50 metres away.</span></p>
+    </div>
+    <div class="arch-duo reveal">
+      <div>
+        <div class="arch arch-tall"><img src="%%IMG:terrace-lounge%%" alt="Skuggad loungeterrass med valvbågar" loading="lazy"></div>
+        <p class="figcap"><span class="sv">Loungen under valven</span><span class="en">The lounge under the arches</span></p>
+      </div>
+      <div>
+        <div class="arch arch-short"><img src="%%IMG:terrace-dining%%" alt="Middagsbord på övre terrassen" loading="lazy"></div>
+        <p class="figcap"><span class="sv">Övre terrassen</span><span class="en">The upper terrace</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VILLAN -->
+<section class="villa-section section-pad" id="villan">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow2"><span class="sv">Villan</span><span class="en">The villa</span></p>
+      <h2 class="title"><span class="sv">170 kvm över två plan — plus 50 kvm takterrass</span><span class="en">170 m² over two floors — plus a 50 m² roof terrace</span></h2>
+    </div>
+    <div class="floors">
+      <article class="floor reveal">
+        <div class="ph"><img src="%%IMG:living-1%%" alt="Allrum med soffa och TV" loading="lazy"></div>
+        <div class="fx">
+          <p class="flabel"><span class="sv">Bottenplan</span><span class="en">Ground floor</span></p>
+          <h3><span class="sv">Kök, allrum & tre sovrum</span><span class="en">Kitchen, living room & three bedrooms</span></h3>
+          <ul>
+            <li><span class="sv">Tre sovrum</span><span class="en">Three bedrooms</span></li>
+            <li><span class="sv">Två badrum</span><span class="en">Two bathrooms</span></li>
+            <li><span class="sv">Kök och allrum</span><span class="en">Kitchen and living room</span></li>
+            <li><span class="sv">Terrass under tak intill poolen</span><span class="en">Covered terrace next to the pool</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="floor reveal">
+        <div class="ph"><img src="%%IMG:bedroom-1%%" alt="Stort sovrum med terrassdörr" loading="lazy"></div>
+        <div class="fx">
+          <p class="flabel"><span class="sv">Övre plan</span><span class="en">Upper floor</span></p>
+          <h3><span class="sv">Master, allrum & stor terrass</span><span class="en">Master bedroom, lounge & large terrace</span></h3>
+          <ul>
+            <li><span class="sv">Ett stort sovrum</span><span class="en">One large bedroom</span></li>
+            <li><span class="sv">Badrum</span><span class="en">Bathroom</span></li>
+            <li><span class="sv">Allrum med TV</span><span class="en">Living room with TV</span></li>
+            <li><span class="sv">Stor terrass under tak</span><span class="en">Large covered terrace</span></li>
+          </ul>
+        </div>
+      </article>
+      <article class="floor reveal">
+        <div class="ph"><img src="%%IMG:exterior-arches%%" alt="Villans vita fasad med valvbågar" loading="lazy"></div>
+        <div class="fx">
+          <p class="flabel"><span class="sv">Utomhus</span><span class="en">Outdoors</span></p>
+          <h3><span class="sv">Pool, altaner & takterrass</span><span class="en">Pool, patios & roof terrace</span></h3>
+          <ul>
+            <li><span class="sv">Egen pool 7 × 3,5 m — kan värmas höst och vår (tillägg)</span><span class="en">Private 7 × 3.5 m pool — heatable in autumn and spring (extra fee)</span></li>
+            <li><span class="sv">35 kvm altaner under tak</span><span class="en">35 m² of covered patios</span></li>
+            <li><span class="sv">Takterrass 50 kvm med viss havsutsikt</span><span class="en">50 m² roof terrace with partial sea view</span></li>
+            <li><span class="sv">Tomt om 300 kvm</span><span class="en">300 m² plot</span></li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="villa-notes reveal">
+      <span class="chip"><b>A/C</b> — <span class="sv">fyra anläggningar</span><span class="en">four units</span></span>
+      <span class="chip"><b>WiFi</b> — <span class="sv">bredband ingår</span><span class="en">broadband included</span></span>
+      <span class="chip"><span class="sv">Poolskötsel <b>2 ggr/vecka</b></span><span class="en">Pool care <b>2×/week</b></span></span>
+      <span class="chip"><span class="sv">Licens för uthyrning: <b>VT-457469-A</b></span><span class="en">Rental licence: <b>VT-457469-A</b></span></span>
+      <span class="chip"><span class="sv"><b>Fullt försäkrad</b> — kontrakt upprättas</span><span class="en"><b>Fully insured</b> — rental contract provided</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERI -->
+<section class="gallery-section section-pad" id="galleri">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow2"><span class="sv">Galleri</span><span class="en">Gallery</span></p>
+      <h2 class="title"><span class="sv">Se er omkring</span><span class="en">Take a look around</span></h2>
+    </div>
+    <div class="gal-filters reveal" id="galFilters">
+      <button class="active" data-f="all"><span class="sv">Alla</span><span class="en">All</span></button>
+      <button data-f="villa"><span class="sv">Villan</span><span class="en">The villa</span></button>
+      <button data-f="out"><span class="sv">Ute & terrasser</span><span class="en">Outdoors & terraces</span></button>
+      <button data-f="beach"><span class="sv">Stranden</span><span class="en">The beach</span></button>
+      <button data-f="area"><span class="sv">Området</span><span class="en">The area</span></button>
+    </div>
+    <div class="gal-grid" id="galGrid"></div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bildvisning">
+  <button class="lb-close" id="lbClose" aria-label="Stäng">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Föregående">‹</button>
+  <img id="lbImg" src="" alt="">
+  <p class="lb-cap" id="lbCap"></p>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Nästa">›</button>
+</div>
+
+<!-- OMRÅDET -->
+<section id="omradet">
+  <div class="area-hero">
+    <img class="bg" src="%%IMG:beach-aerial%%" alt="Playa Mil Palmeras turkosa vatten" loading="lazy">
+    <div class="wrap">
+      <p class="eyebrow2"><span class="sv">Området</span><span class="en">The area</span></p>
+      <h2><span class="sv">Mil Palmeras — tusen palmer</span><span class="en">Mil Palmeras — a thousand palms</span></h2>
+      <p><span class="sv">Längst söderut på Costa Blanca, intill Medelhavet, ligger den spanska badorten Mil Palmeras. Orten har vuxit upp intill stränderna Playa Mil Palmeras och Playa Vistamar — tillsammans en kilometer vit sand och klart vatten.</span><span class="en">At the southernmost tip of Costa Blanca, right on the Mediterranean, lies the Spanish seaside town of Mil Palmeras. The town grew up along Playa Mil Palmeras and Playa Vistamar — together a kilometre of white sand and clear water.</span></p>
+    </div>
+  </div>
+  <div class="area-body">
+    <div class="wrap">
+      <div class="area-cols">
+        <div class="area-col reveal">
+          <h3><span class="sv">Stranden</span><span class="en">The beach</span></h3>
+          <p><span class="sv">De vita stränderna och det klara vattnet är ortens stora dragningskraft. Under sommarmånaderna sjuder det av liv — på vintern blir det betydligt lugnare, då orten domineras av övervintrande nordeuropéer.</span><span class="en">The white beaches and clear water are the town's great magnet. In summer the town buzzes with life — in winter it becomes much calmer, dominated by wintering northern Europeans.</span></p>
+        </div>
+        <div class="area-col reveal">
+          <h3><span class="sv">Restaurangerna</span><span class="en">The restaurants</span></h3>
+          <p><span class="sv">Ett trettiotal restauranger inom kort gångavstånd, och alltid ett antal öppna även vintertid. På stranden finns fem strandbarer på sommaren och två på vintern — flera serverar utmärkta måltider.</span><span class="en">Some thirty restaurants within a short walk, with several always open even in winter. On the beach there are five beach bars in summer and two in winter — several serve excellent meals.</span></p>
+        </div>
+        <div class="area-col reveal">
+          <h3><span class="sv">Byn</span><span class="en">The town</span></h3>
+          <p><span class="sv">Här finns ett hotell, men orten domineras av privatägda hus och lägenheter — till största delen spanska sommarbostäder. Här möter man folk från Madrid, Murcia och Baskien.</span><span class="en">There is one hotel, but the town is dominated by privately owned homes — mostly Spanish summer houses. You'll meet people from Madrid, Murcia and the Basque Country.</span></p>
+        </div>
+      </div>
+      <div class="dist-strip reveal">
+        <div class="dist"><b>250 m</b><span class="sv">Till stranden</span><span class="en">To the beach</span></div>
+        <div class="dist"><b>50 m</b><span class="sv">Livsmedel & bageri</span><span class="en">Grocery & bakery</span></div>
+        <div class="dist"><b>~30</b><span class="sv">Restauranger på gångavstånd</span><span class="en">Restaurants within walking distance</span></div>
+        <div class="dist"><b>320</b><span class="sv">Soldagar per år</span><span class="en">Days of sun per year</span></div>
+      </div>
+      <div class="activity-row">
+        <div class="act reveal"><h4>Padel</h4><p><span class="sv">Scirocco Padel — 7 banor i svensk regi. Boka banor och tränare på Matchi.</span><span class="en">Scirocco Padel — 7 courts under Swedish management. Book courts and coaches on Matchi.</span></p><span class="meta"><span class="sv">I Mil Palmeras</span><span class="en">In Mil Palmeras</span></span></div>
+        <div class="act reveal"><h4>Golf</h4><p><span class="sv">Fler än 20 banor att välja bland.</span><span class="en">More than 20 courses to choose from.</span></p><span class="meta"><span class="sv">Inom 30 min med bil</span><span class="en">Within 30 min by car</span></span></div>
+        <div class="act reveal"><h4>Boule</h4><p><span class="sv">En stor bouleanläggning finns i Mil Palmeras.</span><span class="en">A large boules facility right in Mil Palmeras.</span></p><span class="meta"><span class="sv">I Mil Palmeras</span><span class="en">In Mil Palmeras</span></span></div>
+        <div class="act reveal"><h4>Shopping</h4><p><span class="sv">Zenia Boulevard — ett stort shoppingcenter.</span><span class="en">Zenia Boulevard — a large shopping centre.</span></p><span class="meta"><span class="sv">10 min med bil</span><span class="en">10 min by car</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRISER -->
+<section class="section-pad" id="priser">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow2"><span class="sv">Priser 2026</span><span class="en">Prices 2026</span></p>
+      <h2 class="title"><span class="sv">Tydliga veckopriser — allt det viktiga ingår</span><span class="en">Clear weekly rates — the essentials included</span></h2>
+    </div>
+    <div class="price-grid">
+      <div class="price-table reveal">
+        <table>
+          <thead><tr>
+            <th><span class="sv">Säsong</span><span class="en">Season</span></th>
+            <th><span class="sv">Första veckan</span><span class="en">First week</span></th>
+            <th><span class="sv">Ytterligare vecka</span><span class="en">Additional week</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td><span class="season-name"><span class="sv">Lågsäsong</span><span class="en">Low season</span></span><span class="season-dates"><span class="sv">vecka 45 – 14 maj</span><span class="en">week 45 – 14 May</span></span></td><td class="rate">2 000 €</td><td class="rate">1 800 €</td></tr>
+            <tr><td><span class="season-name"><span class="sv">Mellansäsong</span><span class="en">Mid season</span></span><span class="season-dates"><span class="sv">15 maj – 15 juni</span><span class="en">15 May – 15 June</span></span></td><td class="rate">2 200 €</td><td class="rate">1 850 €</td></tr>
+            <tr class="hi"><td><span class="season-name"><span class="sv">Högsäsong</span><span class="en">High season</span></span><span class="season-dates"><span class="sv">16 juni – 31 augusti</span><span class="en">16 June – 31 August</span></span></td><td class="rate">2 700 €</td><td class="rate">2 350 €</td></tr>
+            <tr><td><span class="season-name"><span class="sv">Mellansäsong</span><span class="en">Mid season</span></span><span class="season-dates"><span class="sv">1 – 15 september</span><span class="en">1 – 15 September</span></span></td><td class="rate">2 200 €</td><td class="rate">1 850 €</td></tr>
+            <tr><td><span class="season-name"><span class="sv">Lågsäsong</span><span class="en">Low season</span></span><span class="season-dates"><span class="sv">16 september – vecka 44</span><span class="en">16 September – week 44</span></span></td><td class="rate">2 000 €</td><td class="rate">1 800 €</td></tr>
+          </tbody>
+        </table>
+        <p class="price-note"><span class="sv">Helger som jul och påsk räknas alltid som minst mellansäsong.</span><span class="en">Holidays such as Christmas and Easter always count as at least mid season.</span></p>
+      </div>
+      <aside class="included reveal">
+        <h3><span class="sv">Ingår alltid i priset</span><span class="en">Always included</span></h3>
+        <ul>
+          <li><span class="sv">El och vatten</span><span class="en">Electricity and water</span></li>
+          <li><span class="sv">A/C — fyra anläggningar</span><span class="en">A/C — four units</span></li>
+          <li><span class="sv">Bredband</span><span class="en">Broadband internet</span></li>
+          <li><span class="sv">Poolskötsel två gånger per vecka</span><span class="en">Pool care twice a week</span></li>
+          <li><span class="sv">Slutstädning</span><span class="en">Final cleaning</span></li>
+        </ul>
+        <div class="fine">
+          <span class="sv">Reservationsavgift 6 000 kr/vecka — återbetalas ej vid avbokning.</span><span class="en">Reservation fee SEK 6,000/week — non-refundable on cancellation.</span>
+          <span class="sv">Hyran betalas en månad före ankomst.</span><span class="en">The rent is paid one month before arrival.</span>
+          <span class="sv">Deposition 6 000 – 10 000 kr.</span><span class="en">Deposit SEK 6,000 – 10,000.</span>
+          <span class="sv">Poolen kan värmas höst och vår mot tillägg.</span><span class="en">The pool can be heated in autumn and spring for an extra fee.</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- BOKA -->
+<section class="booking-section section-pad" id="boka">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow2"><span class="sv">Tillgänglighet</span><span class="en">Availability</span></p>
+      <h2 class="title"><span class="sv">Välj era veckor i solen</span><span class="en">Choose your weeks in the sun</span></h2>
+    </div>
+    <div class="booking-grid">
+      <div class="cal-shell reveal">
+        <div class="cal-head">
+          <button class="mnav" id="calPrev" aria-label="Föregående månad">‹</button>
+          <div class="cal-legend">
+            <span class="l-free"><i></i><span class="sv">Ledigt</span><span class="en">Available</span></span>
+            <span class="l-booked"><i></i><span class="sv">Bokat</span><span class="en">Booked</span></span>
+            <span class="l-sel"><i></i><span class="sv">Ert val</span><span class="en">Your stay</span></span>
+          </div>
+          <button class="mnav" id="calNext" aria-label="Nästa månad">›</button>
+        </div>
+        <div class="cal-months" id="calMonths"></div>
+      </div>
+      <aside class="summary reveal">
+        <h3><span class="sv">Er vistelse</span><span class="en">Your stay</span></h3>
+        <div class="sum-dates">
+          <div class="sum-date"><label><span class="sv">Ankomst</span><span class="en">Arrival</span></label><b id="sumIn">—</b></div>
+          <div class="sum-date"><label><span class="sv">Avresa</span><span class="en">Departure</span></label><b id="sumOut">—</b></div>
+        </div>
+        <p class="sum-hint" id="sumHint"></p>
+        <div class="sum-lines" id="sumLines"></div>
+        <div class="sum-total" id="sumTotal" style="display:none"><span class="sv">Preliminärt pris</span><span class="en">Estimated total</span><b id="sumTotalVal"></b></div>
+        <button class="btn btn-sea sum-cta" id="sumCta" disabled><span class="sv">Skicka förfrågan</span><span class="en">Send request</span></button>
+        <button class="sum-clear" id="sumClear"><span class="sv">Rensa datum</span><span class="en">Clear dates</span></button>
+        <p class="sum-fine"><span class="sv">Priset är en preliminär beräkning enligt 2026 års prislista och bekräftas alltid personligen. Uthyrning sker veckovis.</span><span class="en">The price is a preliminary estimate based on the 2026 price list and is always confirmed personally. The villa is rented by the week.</span></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- OM OSS -->
+<section class="section-pad" id="omoss">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow2"><span class="sv">Om oss</span><span class="en">About us</span></p>
+      <h2 class="title"><span class="sv">En svensk familj — och en liten pärla vi aldrig släppte</span><span class="en">A Swedish family — and a little gem we never let go</span></h2>
+    </div>
+    <div class="story-grid">
+      <div class="beforeafter reveal">
+        <figure class="after"><img src="%%IMG:hero%%" alt="Villan idag med pool" loading="lazy"></figure>
+        <figure class="before"><img src="%%IMG:before%%" alt="Villan 2011, före renovering" loading="lazy"><figcaption><span class="sv">Villan 2011 — före</span><span class="en">The villa in 2011 — before</span></figcaption></figure>
+      </div>
+      <div class="story-copy reveal">
+        <p><span class="sv">Vi är en svensk familj som bor i Sollentuna och Mil Palmeras. Första gången vi kom hit var 1999 — vi tyckte att det här var en liten pärla och bestämde oss för att köpa en bostad här. 2003 började vi hyra ut när vi inte själva nyttjade bostaden.</span><span class="en">We are a Swedish family living in Sollentuna and Mil Palmeras. We first came here in 1999 — we thought this was a little gem and decided to buy a home here. In 2003 we began renting it out when we weren't using it ourselves.</span></p>
+        <p><span class="sv">Våren 2011 slog vi till och köpte en villa med bra läge men i stort behov av renovering. Huset byggdes till och hela fastigheten renoverades — allt stod klart till sommaren 2012.</span><span class="en">In spring 2011 we bought a villa in a great location but in serious need of renovation. The house was extended and the entire property renovated — everything was ready by summer 2012.</span></p>
+        <p><span class="sv">Idag har villan fyra sovrum, tre badrum och åtta sängplatser. Uteplatser under tak på båda planen, takterrass med viss havsutsikt — licens för uthyrning till 8 personer, och huset är fullt försäkrat.</span><span class="en">Today the villa has four bedrooms, three bathrooms and beds for eight. Covered terraces on both floors, a roof terrace with a partial sea view — licensed for renting to 8 guests, and fully insured.</span></p>
+      </div>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl"><b>1999</b><span class="sv">Första besöket i Mil Palmeras</span><span class="en">First visit to Mil Palmeras</span></div>
+      <div class="tl"><b>2003</b><span class="sv">Vi börjar hyra ut</span><span class="en">We start renting out</span></div>
+      <div class="tl"><b>2011</b><span class="sv">Villan köps — renoveringen börjar</span><span class="en">The villa is bought — renovation begins</span></div>
+      <div class="tl"><b>2012</b><span class="sv">Tillbyggd & helrenoverad — klar till sommaren</span><span class="en">Extended & fully renovated — ready for summer</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section class="contact-section section-pad" id="kontakt">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow2"><span class="sv">Kontakt</span><span class="en">Contact</span></p>
+      <h2 class="title"><span class="sv">Fråga oss om era datum</span><span class="en">Ask us about your dates</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <p><span class="sv">Fyll i formuläret eller ring oss direkt — vi svarar gärna på allt om villan, området och lediga veckor.</span><span class="en">Fill in the form or call us directly — we're happy to answer anything about the villa, the area and available weeks.</span></p>
+        <a class="phone-big" href="tel:+46736006130">+46 73-600 61 30</a>
+        <div class="contact-meta">
+          <span><span class="sv">Licensnummer: VT-457469-A</span><span class="en">Licence number: VT-457469-A</span></span>
+          <span><span class="sv">Fastigheten är försäkrad · Kontrakt upprättas</span><span class="en">The property is insured · A rental contract is provided</span></span>
+        </div>
+      </div>
+      <form class="cform reveal" id="contactForm">
+        <div class="row">
+          <input type="text" id="fName" autocomplete="given-name" required>
+          <input type="text" id="lName" autocomplete="family-name" required>
+        </div>
+        <input type="email" id="fEmail" autocomplete="email" required>
+        <textarea id="fMsg"></textarea>
+        <div class="form-ok" id="formOk"><span class="sv">Tack för er förfrågan! Vi återkommer så snart vi kan.</span><span class="en">Thank you for your request! We'll get back to you as soon as we can.</span></div>
+        <button class="btn btn-sea" type="submit"><span class="sv">Skicka</span><span class="en">Send</span></button>
+        <p class="form-note"><span class="sv">Demo — i skarp version kopplas formuläret till er e-post.</span><span class="en">Demo — in the live version this form connects to your email.</span></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="femblem" src="%%LOGO:logo-emblem-192%%" alt="">
+    <span class="fm">Villa Mil Palmeras</span>
+    <span><span class="sv">Costa Blanca · Spanien — 250 m från Medelhavet</span><span class="en">Costa Blanca · Spain — 250 m from the Mediterranean</span></span>
+    <span>VT-457469-A</span>
+  </div>
+</footer>
+
+<script>
+/* ---------------- i18n ---------------- */
+var LANG = 'sv';
+var I18N = {
+  sv:{
+    arrival:'Ankomst', departure:'Avresa',
+    hintStart:'Välj ankomstdag i kalendern. Uthyrning sker veckovis — minst 7 nätter.',
+    hintEnd:'Välj nu avresedag — minst en vecka efter ankomst.',
+    hintBlocked:'Perioden överlappar bokade datum. Prova andra dagar.',
+    hintShort:'Vistelsen behöver vara minst 7 nätter. Välj en senare avresedag.',
+    hintSnapped:function(d){return 'Minsta vistelse är 7 nätter — avresan sattes till '+d+'. Välj en senare dag om ni vill stanna längre.'},
+    week:'Vecka', weekOne:'vecka', weeks:'veckor', nights:'nätter',
+    seasons:{low:'lågsäsong', mid:'mellansäsong', high:'högsäsong'},
+    formMsg:function(ci,co,n){return 'Hej! Vi är intresserade av att hyra Villa Mil Palmeras '+ci+' till '+co+' ('+n+' nätter). Är perioden ledig?'},
+    months:['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'],
+    dows:['Mån','Tis','Ons','Tor','Fre','Lör','Sön'],
+    galTags:{villa:'Villan', out:'Ute & terrasser', beach:'Stranden', area:'Området'}
+  },
+  en:{
+    arrival:'Arrival', departure:'Departure',
+    hintStart:'Pick your arrival day in the calendar. The villa is rented by the week — minimum 7 nights.',
+    hintEnd:'Now pick a departure day — at least one week after arrival.',
+    hintBlocked:'That period overlaps booked dates. Please try other days.',
+    hintShort:'Stays are a minimum of 7 nights. Choose a later departure day.',
+    hintSnapped:function(d){return 'Minimum stay is 7 nights — departure set to '+d+'. Pick a later day to stay longer.'},
+    week:'Week', weekOne:'week', weeks:'weeks', nights:'nights',
+    seasons:{low:'low season', mid:'mid season', high:'high season'},
+    formMsg:function(ci,co,n){return 'Hello! We are interested in renting Villa Mil Palmeras from '+ci+' to '+co+' ('+n+' nights). Is this period available?'},
+    months:['January','February','March','April','May','June','July','August','September','October','November','December'],
+    dows:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+    galTags:{villa:'The villa', out:'Outdoors & terraces', beach:'The beach', area:'The area'}
+  }
+};
+function setLang(l){
+  LANG=l;
+  document.body.classList.remove('lang-sv','lang-en');
+  document.body.classList.add('lang-'+l);
+  document.querySelectorAll('[data-setlang]').forEach(function(b){b.classList.toggle('active', b.dataset.setlang===l)});
+  renderCalendar(); renderSummary(); renderGallery(currentFilter);
+}
+
+/* ---------------- mobile menu ---------------- */
+var menuBtn=document.getElementById('menuBtn');
+menuBtn.addEventListener('click',function(){
+  var open=document.body.classList.toggle('menu-open');
+  menuBtn.setAttribute('aria-expanded', open?'true':'false');
+});
+document.querySelectorAll('#mobileMenu a').forEach(function(a){
+  a.addEventListener('click',function(){document.body.classList.remove('menu-open');menuBtn.setAttribute('aria-expanded','false')});
+});
+
+/* ---------------- topbar ---------------- */
+var topbar=document.getElementById('topbar');
+addEventListener('scroll',function(){topbar.classList.toggle('solid', scrollY>60)},{passive:true});
+
+/* ---------------- reveal ---------------- */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+
+/* ---------------- gallery ---------------- */
+var GALLERY=[
+  {src:'%%IMG:hero%%', cat:'out', sv:'Villan & poolen', en:'The villa & the pool'},
+  {src:'%%IMG:terrace-lounge%%', cat:'out', sv:'Loungeterrass under tak', en:'Covered lounge terrace'},
+  {src:'%%IMG:terrace-dining%%', cat:'out', sv:'Middag på övre terrassen', en:'Dinner on the upper terrace'},
+  {src:'%%IMG:exterior-arches%%', cat:'out', sv:'Fasaden med valvbågarna', en:'The arched façade'},
+  {src:'%%IMG:living-1%%', cat:'villa', sv:'Allrummet', en:'The living room'},
+  {src:'%%IMG:living-2%%', cat:'villa', sv:'Allrum mot terrassen', en:'Living room towards the terrace'},
+  {src:'%%IMG:bedroom-1%%', cat:'villa', sv:'Sovrum med terrassdörr', en:'Bedroom with terrace door'},
+  {src:'%%IMG:bedroom-2%%', cat:'villa', sv:'Sovrum', en:'Bedroom'},
+  {src:'%%IMG:bedroom-3%%', cat:'villa', sv:'Sovrum', en:'Bedroom'},
+  {src:'%%IMG:beach-aerial%%', cat:'beach', sv:'Playa Mil Palmeras', en:'Playa Mil Palmeras'},
+  {src:'%%IMG:beach-dune%%', cat:'beach', sv:'Stranden vid byn', en:'The beach by the town'},
+  {src:'%%IMG:beach-promenade%%', cat:'beach', sv:'Strandpromenaden', en:'The beach promenade'},
+  {src:'%%IMG:beach-coast%%', cat:'beach', sv:'Kusten söderut', en:'The coast looking south'},
+  {src:'%%IMG:street%%', cat:'area', sv:'Restauranggatan', en:'The restaurant street'},
+  {src:'%%IMG:padel%%', cat:'area', sv:'Scirocco Padel', en:'Scirocco Padel'},
+  {src:'%%IMG:boule%%', cat:'area', sv:'Bouleanläggningen', en:'The boules facility'}
+];
+var currentFilter='all', lbIndex=0, visibleItems=[];
+function renderGallery(f){
+  currentFilter=f;
+  var grid=document.getElementById('galGrid');
+  grid.innerHTML='';
+  visibleItems=[];
+  GALLERY.forEach(function(g,i){
+    if(f!=='all'&&g.cat!==f)return;
+    visibleItems.push(i);
+    var b=document.createElement('button');
+    b.className='gal-item';
+    b.setAttribute('aria-label', g[LANG]);
+    b.innerHTML='<img src="'+g.src+'" alt="'+g[LANG]+'" loading="lazy"><span class="tag">'+I18N[LANG].galTags[g.cat]+'</span>';
+    b.addEventListener('click',function(){openLb(visibleItems.indexOf(i))});
+    grid.appendChild(b);
+  });
+}
+document.getElementById('galFilters').addEventListener('click',function(e){
+  var btn=e.target.closest('button'); if(!btn)return;
+  this.querySelectorAll('button').forEach(function(b){b.classList.remove('active')});
+  btn.classList.add('active');
+  renderGallery(btn.dataset.f);
+});
+var lb=document.getElementById('lightbox');
+function openLb(vi){lbIndex=vi;updateLb();lb.classList.add('open');document.body.style.overflow='hidden'}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow=''}
+function updateLb(){
+  var g=GALLERY[visibleItems[lbIndex]];
+  document.getElementById('lbImg').src=g.src;
+  document.getElementById('lbImg').alt=g[LANG];
+  document.getElementById('lbCap').textContent=g[LANG]+' · '+(lbIndex+1)+' / '+visibleItems.length;
+}
+function stepLb(d){lbIndex=(lbIndex+d+visibleItems.length)%visibleItems.length;updateLb()}
+document.getElementById('lbClose').addEventListener('click',closeLb);
+document.getElementById('lbPrev').addEventListener('click',function(){stepLb(-1)});
+document.getElementById('lbNext').addEventListener('click',function(){stepLb(1)});
+lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+addEventListener('keydown',function(e){
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowLeft')stepLb(-1);
+  if(e.key==='ArrowRight')stepLb(1);
+});
+
+/* ---------------- booking calendar ---------------- */
+/* Live bookings from the villa's public Google Calendar (end date exclusive) */
+var BOOKED=[
+  ['2026-05-24','2026-06-01'],
+  ['2026-06-15','2026-06-23'],
+  ['2026-07-02','2026-07-28'],
+  ['2026-07-28','2026-09-02']
+];
+var RATES={low:[2000,1800], mid:[2200,1850], high:[2700,2350]};
+function seasonOf(d){
+  var m=d.getMonth()+1, day=d.getDate();
+  if((m===5&&day>=15)||(m===6&&day<=15))return'mid';
+  if((m===6&&day>=16)||m===7||m===8)return'high';
+  if(m===9&&day<=15)return'mid';
+  return'low';
+}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function parseISO(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+var TODAY=new Date(); TODAY.setHours(0,0,0,0);
+function isBookedNight(d){
+  var s=iso(d);
+  return BOOKED.some(function(r){return s>=r[0]&&s<r[1]});
+}
+/* a day is selectable as arrival if the night starting that day is free */
+var selIn=null, selOut=null;
+var calStart=new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+var CAL_MIN=new Date(TODAY.getFullYear(), TODAY.getMonth(), 1);
+var CAL_MAX=new Date(2027, 11, 1);
+function fmtDate(d){
+  return d.getDate()+' '+I18N[LANG].months[d.getMonth()].slice(0,3)+' '+d.getFullYear();
+}
+function fmtEUR(n){return n.toLocaleString(LANG==='sv'?'sv-SE':'en-GB')+' €'}
+function renderCalendar(){
+  var host=document.getElementById('calMonths');
+  host.innerHTML='';
+  for(var mi=0;mi<2;mi++){
+    var base=new Date(calStart.getFullYear(), calStart.getMonth()+mi, 1);
+    var div=document.createElement('div'); div.className='cal-m';
+    var h=document.createElement('h3'); h.textContent=I18N[LANG].months[base.getMonth()]+' '+base.getFullYear(); div.appendChild(h);
+    var dow=document.createElement('div'); dow.className='cal-dow';
+    I18N[LANG].dows.forEach(function(d){var s=document.createElement('span');s.textContent=d;dow.appendChild(s)});
+    div.appendChild(dow);
+    var days=document.createElement('div'); days.className='cal-days';
+    var first=(base.getDay()+6)%7; // monday-first
+    for(var i=0;i<first;i++){var e=document.createElement('span');e.className='day off';days.appendChild(e)}
+    var dim=new Date(base.getFullYear(), base.getMonth()+1, 0).getDate();
+    for(var dnum=1;dnum<=dim;dnum++){
+      (function(){
+        var d=new Date(base.getFullYear(), base.getMonth(), dnum);
+        var b=document.createElement('button'); b.className='day'; b.textContent=dnum;
+        var s=iso(d);
+        var isPast=d<TODAY;
+        /* day is "booked" for display if the night starting here AND the night ending here are both inside bookings;
+           changeover days (end of one booking) stay clickable as arrival */
+        var nightBooked=isBookedNight(d);
+        var prev=new Date(d); prev.setDate(prev.getDate()-1);
+        var prevBooked=isBookedNight(prev);
+        if(isPast){b.classList.add('past');b.disabled=true}
+        else if(nightBooked){b.classList.add('booked');b.disabled=true}
+        else if(selIn&&!selOut&&d>selIn&&Math.round((d-selIn)/86400000)<7){b.classList.add('too-short')}
+        if(selIn&&!selOut&&s===iso(selIn)){b.classList.add('sel','range-start','range-end')}
+        if(selIn&&selOut){
+          if(s===iso(selIn)){b.classList.add('sel','range-start')}
+          else if(s===iso(selOut)){b.classList.add('sel','range-end');b.disabled=false;b.classList.remove('booked')}
+          else if(d>selIn&&d<selOut){b.classList.add('in-range')}
+        }
+        b.addEventListener('click',function(){onDayClick(d)});
+        days.appendChild(b);
+      })();
+    }
+    div.appendChild(days);
+    host.appendChild(div);
+  }
+  document.getElementById('calPrev').disabled = calStart<=CAL_MIN;
+  document.getElementById('calNext').disabled = calStart>=CAL_MAX;
+}
+function rangeFree(a,b){
+  for(var d=new Date(a); d<b; d.setDate(d.getDate()+1)){
+    if(isBookedNight(d))return false;
+  }
+  return true;
+}
+var hintState='start';
+function onDayClick(d){
+  if(d<TODAY)return;
+  if(!selIn || (selIn&&selOut)){
+    if(isBookedNight(d))return;
+    selIn=d; selOut=null; hintState='end';
+  }else{
+    if(d<=selIn){ if(!isBookedNight(d)){selIn=d;hintState='end';} }
+    else{
+      var nights=Math.round((d-selIn)/86400000);
+      if(nights<7){
+        /* forgiving min-stay: snap departure to arrival + 7 nights */
+        var snap=new Date(selIn); snap.setDate(snap.getDate()+7);
+        if(rangeFree(selIn,snap)){selOut=snap;hintState='snapped'}
+        else{hintState='blocked'}
+      }
+      else if(!rangeFree(selIn,d)){hintState='blocked'}
+      else{selOut=d;hintState='done'}
+    }
+  }
+  renderCalendar(); renderSummary();
+}
+document.getElementById('calPrev').addEventListener('click',function(){calStart=new Date(calStart.getFullYear(),calStart.getMonth()-1,1);renderCalendar()});
+document.getElementById('calNext').addEventListener('click',function(){calStart=new Date(calStart.getFullYear(),calStart.getMonth()+1,1);renderCalendar()});
+document.getElementById('sumClear').addEventListener('click',function(){selIn=null;selOut=null;hintState='start';renderCalendar();renderSummary()});
+
+function estimate(a,b){
+  var nights=Math.round((b-a)/86400000);
+  var weeks=Math.ceil(nights/7);
+  var lines=[], total=0;
+  for(var w=0;w<weeks;w++){
+    var ws=new Date(a); ws.setDate(ws.getDate()+w*7);
+    var season=seasonOf(ws);
+    var price=RATES[season][w===0?0:1];
+    total+=price;
+    lines.push({n:w+1, season:season, price:price});
+  }
+  return {nights:nights, weeks:weeks, lines:lines, total:total};
+}
+function renderSummary(){
+  var t=I18N[LANG];
+  document.getElementById('sumIn').textContent = selIn?fmtDate(selIn):'—';
+  document.getElementById('sumOut').textContent = selOut?fmtDate(selOut):'—';
+  var hint=document.getElementById('sumHint');
+  var lines=document.getElementById('sumLines');
+  var totalRow=document.getElementById('sumTotal');
+  var cta=document.getElementById('sumCta');
+  var clear=document.getElementById('sumClear');
+  clear.classList.toggle('show', !!selIn);
+  if(!selIn){hint.textContent=t.hintStart}
+  else if(!selOut){
+    hint.textContent = hintState==='blocked'?t.hintBlocked : hintState==='short'?t.hintShort : t.hintEnd;
+  }
+  if(selIn&&selOut){
+    hint.textContent = hintState==='snapped' ? t.hintSnapped(fmtDate(selOut)) : '';
+    var est=estimate(selIn,selOut);
+    var html='';
+    est.lines.forEach(function(l){
+      html+='<div class="sum-line"><span>'+t.week+' '+l.n+' · '+t.seasons[l.season]+'</span><span>'+fmtEUR(l.price)+'</span></div>';
+    });
+    html+='<div class="sum-line"><span>'+est.weeks+' '+(est.weeks===1?t.weekOne:t.weeks)+' · '+est.nights+' '+t.nights+'</span><span></span></div>';
+    lines.innerHTML=html; lines.classList.add('show');
+    totalRow.style.display='flex';
+    document.getElementById('sumTotalVal').textContent=fmtEUR(est.total);
+    cta.disabled=false;
+  }else{
+    lines.classList.remove('show'); lines.innerHTML='';
+    totalRow.style.display='none';
+    cta.disabled=true;
+  }
+}
+document.getElementById('sumCta').addEventListener('click',function(){
+  if(!selIn||!selOut)return;
+  var est=estimate(selIn,selOut);
+  var msg=I18N[LANG].formMsg(fmtDate(selIn),fmtDate(selOut),est.nights);
+  document.getElementById('fMsg').value=msg;
+  document.getElementById('kontakt').scrollIntoView({behavior:'smooth'});
+  setTimeout(function(){document.getElementById('fName').focus()},700);
+});
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('formOk').classList.add('show');
+});
+
+/* placeholders that follow language */
+function setPlaceholders(){
+  var sv=LANG==='sv';
+  document.getElementById('fName').placeholder=sv?'Förnamn':'First name';
+  document.getElementById('lName').placeholder=sv?'Efternamn':'Last name';
+  document.getElementById('fEmail').placeholder='Email';
+  document.getElementById('fMsg').placeholder=sv?'Meddelande — vilka veckor är ni intresserade av?':'Message — which weeks are you interested in?';
+}
+var origSetLang=setLang;
+setLang=function(l){origSetLang(l);setPlaceholders()};
+
+renderGallery('all');
+renderCalendar();
+renderSummary();
+setPlaceholders();
+</script>
+</body>
