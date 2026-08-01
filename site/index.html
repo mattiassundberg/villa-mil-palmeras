@@ -286,7 +286,7 @@ h2.title{font-size:clamp(32px,4.6vw,54px);margin:16px 0 0;max-width:18ch}
 .cal-head .mnav:hover{background:var(--sea-deep);color:#fff;border-color:var(--sea-deep)}
 .cal-head .mnav[disabled]{opacity:.3;cursor:default;background:var(--white);color:var(--ink)}
 .cal-months{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2.4vw,30px)}
-@media(max-width:680px){.cal-months{grid-template-columns:1fr}.cal-m:last-child{display:none}}
+@media(max-width:680px){.cal-months{grid-template-columns:1fr}.cal-months .cal-m:last-child{display:none}}
 .cal-m h3{font-size:20px;text-align:center;margin-bottom:12px;text-transform:capitalize}
 .cal-dow,.cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .cal-dow span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);text-align:center;padding-bottom:8px}
@@ -316,9 +316,24 @@ h2.title{font-size:clamp(32px,4.6vw,54px);margin:16px 0 0;max-width:18ch}
 @media(max-width:960px){.summary{position:static}}
 .summary h3{font-size:22px}
 .sum-dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.sum-date{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.sum-date label{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
+button.sum-date{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:12px;padding:12px 38px 12px 14px;font-family:var(--body);position:relative;background:var(--white);transition:border-color .2s ease}
+button.sum-date:hover{border-color:var(--sea)}
+button.sum-date:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.sum-date .sd-label{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
 .sum-date b{font-weight:500;font-size:15.5px;color:var(--ink)}
+.sum-date .sd-ico{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--sea);opacity:.85;pointer-events:none}
+/* datepicker popup */
+.dp-overlay{position:fixed;inset:0;z-index:150;background:rgba(9,38,48,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px}
+.dp-overlay.open{display:flex}
+body.dp-open{overflow:hidden}
+.dp{background:var(--white);border-radius:20px;box-shadow:0 40px 90px -20px rgba(7,36,45,.55);width:min(430px,96vw);padding:clamp(18px,4vw,26px);max-height:92vh;overflow:auto}
+.dp-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.dp-head b{font-family:var(--disp);font-weight:400;font-size:19px;text-align:center;flex:1;color:var(--ink)}
+.dp-foot{display:flex;justify-content:flex-end;margin-top:14px}
+.dp-close{all:unset;cursor:pointer;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#fff;background:var(--sea-deep);padding:11px 24px;border-radius:999px;transition:background .25s}
+.dp-close:hover{background:var(--sea)}
+.dp-close:focus-visible{outline:2px solid var(--sea);outline-offset:2px}
+.dp .cal-m h3{font-size:18px}
 .sum-hint{font-size:13.5px;color:var(--ink-soft);margin-top:14px;line-height:1.5}
 .sum-lines{margin-top:16px;border-top:1px solid var(--line-soft);display:none}
 .sum-lines.show{display:block}
@@ -541,6 +556,20 @@ footer .fm{font-family:var(--disp);color:#cfe3e8;font-size:17px;letter-spacing:.
   <button class="lb-btn lb-next" id="lbNext" aria-label="Nästa">›</button>
 </div>
 
+<div class="dp-overlay" id="dpOverlay">
+  <div class="dp" role="dialog" aria-modal="true" aria-labelledby="dpTitle">
+    <div class="dp-head">
+      <button class="mnav" id="dpPrev" aria-label="Föregående månad">‹</button>
+      <b id="dpTitle"></b>
+      <button class="mnav" id="dpNext" aria-label="Nästa månad">›</button>
+    </div>
+    <div id="dpMonth"></div>
+    <div class="dp-foot">
+      <button class="dp-close" id="dpClose"><span class="sv">Klar</span><span class="en">Done</span></button>
+    </div>
+  </div>
+</div>
+
 <!-- OMRÅDET -->
 <section id="omradet">
   <div class="area-hero">
@@ -651,8 +680,8 @@ footer .fm{font-family:var(--disp);color:#cfe3e8;font-size:17px;letter-spacing:.
       <aside class="summary reveal">
         <h3><span class="sv">Er vistelse</span><span class="en">Your stay</span></h3>
         <div class="sum-dates">
-          <div class="sum-date"><label><span class="sv">Ankomst</span><span class="en">Arrival</span></label><b id="sumIn">—</b></div>
-          <div class="sum-date"><label><span class="sv">Avresa</span><span class="en">Departure</span></label><b id="sumOut">—</b></div>
+          <button type="button" class="sum-date" onclick="openPicker('in')"><span class="sd-label"><span class="sv">Ankomst</span><span class="en">Arrival</span></span><b id="sumIn">—</b><svg class="sd-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
+          <button type="button" class="sum-date" onclick="openPicker('out')"><span class="sd-label"><span class="sv">Avresa</span><span class="en">Departure</span></span><b id="sumOut">—</b><svg class="sd-ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
         </div>
         <p class="sum-hint" id="sumHint"></p>
         <div class="sum-lines" id="sumLines"></div>
@@ -743,6 +772,7 @@ var I18N = {
     hintBlocked:'Perioden överlappar bokade datum. Prova andra dagar.',
     hintShort:'Vistelsen behöver vara minst 7 nätter. Välj en senare avresedag.',
     hintSnapped:function(d){return 'Minsta vistelse är 7 nätter — avresan sattes till '+d+'. Välj en senare dag om ni vill stanna längre.'},
+    dpArrival:'Välj ankomstdag', dpDeparture:'Välj avresedag',
     week:'Vecka', weekOne:'vecka', weeks:'veckor', nights:'nätter',
     seasons:{low:'lågsäsong', mid:'mellansäsong', high:'högsäsong'},
     formMsg:function(ci,co,n){return 'Hej! Vi är intresserade av att hyra Villa Mil Palmeras '+ci+' till '+co+' ('+n+' nätter). Är perioden ledig?'},
@@ -757,6 +787,7 @@ var I18N = {
     hintBlocked:'That period overlaps booked dates. Please try other days.',
     hintShort:'Stays are a minimum of 7 nights. Choose a later departure day.',
     hintSnapped:function(d){return 'Minimum stay is 7 nights — departure set to '+d+'. Pick a later day to stay longer.'},
+    dpArrival:'Choose your arrival day', dpDeparture:'Choose your departure day',
     week:'Week', weekOne:'week', weeks:'weeks', nights:'nights',
     seasons:{low:'low season', mid:'mid season', high:'high season'},
     formMsg:function(ci,co,n){return 'Hello! We are interested in renting Villa Mil Palmeras from '+ci+' to '+co+' ('+n+' nights). Is this period available?'},
@@ -771,6 +802,7 @@ function setLang(l){
   document.body.classList.add('lang-'+l);
   document.querySelectorAll('[data-setlang]').forEach(function(b){b.classList.toggle('active', b.dataset.setlang===l)});
   renderCalendar(); renderSummary(); renderGallery(currentFilter);
+  if(typeof renderPicker==='function')renderPicker();
 }
 
 /* ---------------- mobile menu ---------------- */
@@ -886,50 +918,88 @@ function fmtDate(d){
   return d.getDate()+' '+I18N[LANG].months[d.getMonth()].slice(0,3)+' '+d.getFullYear();
 }
 function fmtEUR(n){return n.toLocaleString(LANG==='sv'?'sv-SE':'en-GB')+' €'}
+function buildMonth(base){
+  var div=document.createElement('div'); div.className='cal-m';
+  var h=document.createElement('h3'); h.textContent=I18N[LANG].months[base.getMonth()]+' '+base.getFullYear(); div.appendChild(h);
+  var dow=document.createElement('div'); dow.className='cal-dow';
+  I18N[LANG].dows.forEach(function(d){var s=document.createElement('span');s.textContent=d;dow.appendChild(s)});
+  div.appendChild(dow);
+  var days=document.createElement('div'); days.className='cal-days';
+  var first=(base.getDay()+6)%7; // monday-first
+  for(var i=0;i<first;i++){var e=document.createElement('span');e.className='day off';days.appendChild(e)}
+  var dim=new Date(base.getFullYear(), base.getMonth()+1, 0).getDate();
+  for(var dnum=1;dnum<=dim;dnum++){
+    (function(){
+      var d=new Date(base.getFullYear(), base.getMonth(), dnum);
+      var b=document.createElement('button'); b.className='day'; b.textContent=dnum;
+      var s=iso(d);
+      var isPast=d<TODAY;
+      var nightBooked=isBookedNight(d);
+      if(isPast){b.classList.add('past');b.disabled=true}
+      else if(nightBooked){b.classList.add('booked');b.disabled=true}
+      else if(selIn&&!selOut&&d>selIn&&Math.round((d-selIn)/86400000)<7){b.classList.add('too-short')}
+      if(selIn&&!selOut&&s===iso(selIn)){b.classList.add('sel','range-start','range-end')}
+      if(selIn&&selOut){
+        if(s===iso(selIn)){b.classList.add('sel','range-start')}
+        else if(s===iso(selOut)){b.classList.add('sel','range-end');b.disabled=false;b.classList.remove('booked')}
+        else if(d>selIn&&d<selOut){b.classList.add('in-range')}
+      }
+      b.addEventListener('click',function(){onDayClick(d)});
+      days.appendChild(b);
+    })();
+  }
+  div.appendChild(days);
+  return div;
+}
 function renderCalendar(){
   var host=document.getElementById('calMonths');
   host.innerHTML='';
   for(var mi=0;mi<2;mi++){
-    var base=new Date(calStart.getFullYear(), calStart.getMonth()+mi, 1);
-    var div=document.createElement('div'); div.className='cal-m';
-    var h=document.createElement('h3'); h.textContent=I18N[LANG].months[base.getMonth()]+' '+base.getFullYear(); div.appendChild(h);
-    var dow=document.createElement('div'); dow.className='cal-dow';
-    I18N[LANG].dows.forEach(function(d){var s=document.createElement('span');s.textContent=d;dow.appendChild(s)});
-    div.appendChild(dow);
-    var days=document.createElement('div'); days.className='cal-days';
-    var first=(base.getDay()+6)%7; // monday-first
-    for(var i=0;i<first;i++){var e=document.createElement('span');e.className='day off';days.appendChild(e)}
-    var dim=new Date(base.getFullYear(), base.getMonth()+1, 0).getDate();
-    for(var dnum=1;dnum<=dim;dnum++){
-      (function(){
-        var d=new Date(base.getFullYear(), base.getMonth(), dnum);
-        var b=document.createElement('button'); b.className='day'; b.textContent=dnum;
-        var s=iso(d);
-        var isPast=d<TODAY;
-        /* day is "booked" for display if the night starting here AND the night ending here are both inside bookings;
-           changeover days (end of one booking) stay clickable as arrival */
-        var nightBooked=isBookedNight(d);
-        var prev=new Date(d); prev.setDate(prev.getDate()-1);
-        var prevBooked=isBookedNight(prev);
-        if(isPast){b.classList.add('past');b.disabled=true}
-        else if(nightBooked){b.classList.add('booked');b.disabled=true}
-        else if(selIn&&!selOut&&d>selIn&&Math.round((d-selIn)/86400000)<7){b.classList.add('too-short')}
-        if(selIn&&!selOut&&s===iso(selIn)){b.classList.add('sel','range-start','range-end')}
-        if(selIn&&selOut){
-          if(s===iso(selIn)){b.classList.add('sel','range-start')}
-          else if(s===iso(selOut)){b.classList.add('sel','range-end');b.disabled=false;b.classList.remove('booked')}
-          else if(d>selIn&&d<selOut){b.classList.add('in-range')}
-        }
-        b.addEventListener('click',function(){onDayClick(d)});
-        days.appendChild(b);
-      })();
-    }
-    div.appendChild(days);
-    host.appendChild(div);
+    host.appendChild(buildMonth(new Date(calStart.getFullYear(), calStart.getMonth()+mi, 1)));
   }
   document.getElementById('calPrev').disabled = calStart<=CAL_MIN;
   document.getElementById('calNext').disabled = calStart>=CAL_MAX;
 }
+
+/* ---------------- datepicker popup ---------------- */
+var dpOverlay=document.getElementById('dpOverlay');
+var pickerMode='in', pickerMonth=null, pickerReturnFocus=null;
+function firstFreeDay(){
+  var d=new Date(TODAY);
+  for(var i=0;i<730 && isBookedNight(d);i++){d.setDate(d.getDate()+1)}
+  return d;
+}
+function openPicker(mode){
+  pickerMode=(mode==='out'&&!selIn)?'in':mode;
+  var ref = pickerMode==='out' ? (selOut||selIn) : (selIn||firstFreeDay());
+  pickerMonth=new Date(ref.getFullYear(), ref.getMonth(), 1);
+  if(pickerMonth<CAL_MIN)pickerMonth=new Date(CAL_MIN.getFullYear(),CAL_MIN.getMonth(),1);
+  pickerReturnFocus=document.activeElement;
+  renderPicker();
+  dpOverlay.classList.add('open');
+  document.body.classList.add('dp-open');
+  setTimeout(function(){document.getElementById('dpClose').focus()},60);
+}
+function closePicker(){
+  dpOverlay.classList.remove('open');
+  document.body.classList.remove('dp-open');
+  if(pickerReturnFocus&&pickerReturnFocus.focus)pickerReturnFocus.focus();
+}
+function renderPicker(){
+  if(!pickerMonth)return;
+  var t=I18N[LANG];
+  document.getElementById('dpTitle').textContent = pickerMode==='in'? t.dpArrival : t.dpDeparture;
+  var host=document.getElementById('dpMonth');
+  host.innerHTML='';
+  host.appendChild(buildMonth(pickerMonth));
+  document.getElementById('dpPrev').disabled = pickerMonth<=CAL_MIN;
+  document.getElementById('dpNext').disabled = pickerMonth>=CAL_MAX;
+}
+document.getElementById('dpPrev').addEventListener('click',function(){pickerMonth=new Date(pickerMonth.getFullYear(),pickerMonth.getMonth()-1,1);renderPicker()});
+document.getElementById('dpNext').addEventListener('click',function(){pickerMonth=new Date(pickerMonth.getFullYear(),pickerMonth.getMonth()+1,1);renderPicker()});
+document.getElementById('dpClose').addEventListener('click',closePicker);
+dpOverlay.addEventListener('click',function(e){if(e.target===dpOverlay)closePicker()});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&dpOverlay.classList.contains('open'))closePicker()});
 function rangeFree(a,b){
   for(var d=new Date(a); d<b; d.setDate(d.getDate()+1)){
     if(isBookedNight(d))return false;
@@ -957,6 +1027,11 @@ function onDayClick(d){
     }
   }
   renderCalendar(); renderSummary();
+  if(dpOverlay.classList.contains('open')){
+    if(selIn&&selOut){setTimeout(closePicker,350)}
+    else if(selIn&&!selOut){pickerMode='out'}
+    renderPicker();
+  }
 }
 document.getElementById('calPrev').addEventListener('click',function(){calStart=new Date(calStart.getFullYear(),calStart.getMonth()-1,1);renderCalendar()});
 document.getElementById('calNext').addEventListener('click',function(){calStart=new Date(calStart.getFullYear(),calStart.getMonth()+1,1);renderCalendar()});
